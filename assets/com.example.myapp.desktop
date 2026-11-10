@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=My App
+Comment=Dux app starter
+Exec=myapp
+Icon=com.example.myapp
+Terminal=false
+Categories=Utility;Qt;
+StartupNotify=true
+StartupWMClass=com.example.myapp
