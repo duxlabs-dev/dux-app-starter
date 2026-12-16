@@ -1,6 +1,6 @@
 # dux-app-starter
 
-A template for a desktop app built like the Dux Labs apps: a Go binary that carries its own QML UI and runs it on [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base).
+A template for a desktop app built like the Dux Labs apps: a Go binary that carries its own QML UI and runs it on [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime).
 
 The demo is a counter. The Go backend owns the number, the window shows it, and `myapp ipc counter.add` changes it from a terminal while the window is open.
 
@@ -11,13 +11,13 @@ The demo is a counter. The Go backend owns the number, the window shows it, and 
 | `core/` | The Go side. [dux-go](https://github.com/duxlabs-dev/dux-go) provides the `run`, `restart` and `kill` commands, supervises the UI process, and serves the unix socket the UI talks to. |
 | `quickshell/` | The QML side. `shell.qml` is the entrypoint and `Services/Backend.qml` is the socket client. |
 | `dux-qml-common/` | Submodule with the shared widgets and theme tokens, symlinked in as `quickshell/DCommon`. |
-| `dux-qt-base/` | Submodule with the runtime. Only built with `QTBASE=1`. |
+| `dux-qt-runtime/` | Submodule with the runtime. Only built with `QTRUNTIME=1`. |
 | `assets/` | Desktop entry and icon. |
 | `scripts/format-staged.py` | Formats staged QML with qmlls. |
 
 ## Build and run
 
-You need Go and dux-qt-base (the `dux-qt-base` package, `libdux-qt-base0` on Debian and Ubuntu).
+You need Go and dux-qt-runtime (the `dux-qt-runtime` package, `libdux-qt-runtime0` on Debian and Ubuntu).
 
 ```sh
 git clone --recurse-submodules https://github.com/you/yourapp.git
@@ -34,7 +34,7 @@ sudo make install
 
 `make` builds `core/bin/myapp` with the UI embedded. `make install` puts the binary, desktop entry and icon under `/usr/local`.
 
-`make QTBASE=1` also builds dux-qt-base from the submodule and embeds it, so the binary runs without the package installed. The build dependencies are listed in [BUILD.md](https://github.com/duxlabs-dev/dux-qt-base/blob/master/BUILD.md).
+`make QTRUNTIME=1` also builds dux-qt-runtime from the submodule and embeds it, so the binary runs without the package installed. The build dependencies are listed in [BUILD.md](https://github.com/duxlabs-dev/dux-qt-runtime/blob/master/BUILD.md).
 
 ## Using it
 
@@ -51,7 +51,7 @@ myapp kill
 ## How it works
 
 1. `myapp run` starts the backend, which listens on a unix socket in `$XDG_RUNTIME_DIR`.
-2. It then starts itself again as `myapp qs`. That process loads `libdux-qt-base.so` and runs `shell.qml`, from the copy embedded in the binary or from the dir given with `-c`.
+2. It then starts itself again as `myapp qs`. That process loads `libdux-qt-runtime.so` and runs `shell.qml`, from the copy embedded in the binary or from the dir given with `-c`.
 3. The UI gets the socket path in `MYAPP_SOCKET`. `Services/Backend.qml` connects to it, sends requests and subscribes to topics.
 4. Messages are one JSON object per line. `{"id":1,"method":"counter.add","params":{"amount":5}}` is answered with `{"id":1,"result":{"value":5}}`, and every subscriber of `counter` gets `{"event":"counter","data":{"value":5}}`.
 5. `myapp ipc` uses the same socket, so anything the UI can call you can call from a terminal.

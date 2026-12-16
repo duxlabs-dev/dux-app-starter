@@ -3,7 +3,7 @@ module github.com/duxlabs-dev/dux-app-starter/core
 go 1.27.3
 
 require (
-	github.com/duxlabs-dev/dux-go v1.6.3-0.20261110155217-26b745ee0afd
+	github.com/duxlabs-dev/dux-go v1.6.3-0.20261216025238-4c34faf8f642
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
 )

@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/duxlabs-dev/dux-app-starter/core/internal/backend"
-	"github.com/duxlabs-dev/dux-app-starter/core/internal/qtbaseembed"
+	"github.com/duxlabs-dev/dux-app-starter/core/internal/qtruntimeembed"
 	"github.com/duxlabs-dev/dux-app-starter/core/internal/shellembed"
 	"github.com/duxlabs-dev/dux-go/shellapp"
 )
@@ -21,7 +21,7 @@ var shellApp = shellapp.New(shellapp.Config{
 	QSAppID:    desktopID,
 	Version:    Version,
 	Embedded:   embeddedShell{},
-	QtBase:     qtbaseembed.Extract,
+	QtRuntime:  qtruntimeembed.Extract,
 	Boot:       bootBackend,
 	ShowMethod: "ui.show",
 })
